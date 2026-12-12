@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>八人桌 · 练牌室</title>
+<style>
+:root{--bg:#101816;--panel:#1a2521;--ink:#f4f0e6;--muted:#a8b8ae;--gold:#e5bf78;--line:#34453c;--felt:#175444}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Microsoft YaHei',system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}header{max-width:1240px;margin:auto;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}h1{font-size:22px;letter-spacing:3px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:12px}.session{color:var(--gold);font-size:13px}main{max-width:1240px;margin:auto;padding:24px 30px}.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.live{color:var(--gold)}.table-wrap{position:relative;height:560px;margin:4px auto 14px;max-width:1080px}.felt{position:absolute;inset:78px 56px 90px;border:12px solid #473e30;border-radius:45%;background:radial-gradient(ellipse at 50% 35%,#206450,var(--felt) 70%);box-shadow:0 0 0 2px #736247,inset 0 0 0 2px #ffffff13,inset 0 0 65px #082e25,0 26px 50px #0005}.felt:after{content:'';position:absolute;inset:22px;border:1px solid #ffffff15;border-radius:45%}.center{position:absolute;inset:165px 0 auto;text-align:center}.pot-label{color:#bdd1c3;font-size:12px;letter-spacing:3px}.pot{font:40px/1.3 Georgia,serif;color:var(--gold)}.board{display:flex;justify-content:center;gap:8px;margin:16px 0 12px}.slot{width:43px;height:59px;border:1px solid #ffffff25;border-radius:6px;background:#082f2633}.street{font-size:12px;color:#bdd1c3;letter-spacing:2px}.seat{position:absolute;z-index:1;width:150px;transform:translate(-50%,-50%);text-align:center}.info{background:var(--panel);border:1px solid #46564b;border-radius:11px;padding:9px 8px;box-shadow:0 7px 18px #0003}.name{font-weight:600;font-size:14px}.pos{font:11px/1.4 system-ui;color:var(--muted);display:block;letter-spacing:1px}.stack{font:21px/1.4 Georgia,serif}.unit{font:10px system-ui;color:var(--muted);margin-left:4px}.backs{display:flex;justify-content:center;gap:3px;margin-bottom:-4px}.back{width:24px;height:32px;background:repeating-linear-gradient(45deg,#2c443c,#2c443c 3px,#3d584e 3px,#3d584e 4px);border:2px solid #b3b8a2;border-radius:3px;transform:rotate(-7deg)}.back+ .back{transform:rotate(7deg)}.badge{position:absolute;right:-9px;top:36px;width:24px;height:24px;border-radius:50%;background:#eee9d9;color:#242b25;font:bold 12px/24px system-ui;border:2px solid #a9a48e}.bet{position:absolute;color:var(--gold);font-size:12px;white-space:nowrap}.hero{width:175px}.hero .info{border:2px solid var(--gold);background:#2b3327}.hero .pos{color:var(--gold)}.cards{display:flex;justify-content:center;gap:8px;margin-bottom:7px}.card{width:58px;height:79px;background:#f7f3e8;color:#c03e39;border-radius:6px;display:flex;flex-direction:column;align-items:flex-start;padding:4px 9px;box-shadow:0 5px 12px #0004;font:bold 25px/1.2 Georgia,serif}.card .suit{align-self:flex-end;font-size:29px}.action-box{max-width:860px;margin:auto;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:20px 24px}.action-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.action-head strong{font-size:17px}.action-head span{font-size:12px;color:var(--muted)}.controls{display:flex;align-items:center;gap:10px}.btn{background:#26372e;border:1px solid #536053;border-radius:7px;color:var(--ink);padding:12px 22px;white-space:nowrap}.btn:hover{filter:brightness(1.17)}.primary{background:var(--gold);color:#20271f;border-color:var(--gold);font-weight:bold}.raise{margin-left:auto;display:flex;align-items:center;gap:8px}.raise label{color:var(--muted);font-size:12px}input{width:85px;background:#101b15;border:1px solid #526052;border-radius:6px;color:var(--ink);padding:11px 9px}.quick{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}.quick button{font-size:11px;padding:3px 10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;background:transparent}.selection{margin-top:15px;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.selection[hidden]{display:none}.selection button{padding:6px 12px}.note{font-size:12px;color:var(--muted);margin:14px 0 0}.history{max-width:860px;margin:20px auto;color:var(--muted);font-size:12px;display:flex;gap:22px;flex-wrap:wrap}.history b{color:#d5decf;font-weight:400}footer{font-size:11px;color:#84958a;text-align:center;padding:0 10px 20px}@media(max-width:700px){header{padding:18px}main{padding:18px 10px}.session{font-size:11px}h1{font-size:18px}.table-wrap{height:550px}.felt{inset:82px 28px 100px;border-width:8px;border-radius:42%}.seat{width:112px}.name{font-size:11px}.stack{font-size:18px}.info{padding:7px 4px}.hero{width:144px}.center{top:195px}.slot{width:29px;height:42px}.board{gap:5px}.pot{font-size:34px}.card{width:49px;height:66px;font-size:22px}.card .suit{font-size:25px}.action-box{padding:17px 13px}.controls{flex-wrap:wrap}.btn{flex:1;padding:11px 15px}.raise{margin:2px 0 0;width:100%}.raise .btn{flex:1}.action-head span{font-size:11px}.history{gap:10px 20px}.s2{left:16%!important}.s4{left:84%!important}.s6{left:85%!important}.s8{left:15%!important}}
+
+.seat.folded{opacity:.4}.seat.turn .info{border-color:var(--gold);box-shadow:0 0 0 3px #e5bf7820}.last-action{display:block;min-height:18px;color:var(--gold);font-size:11px}.board .card{width:43px;height:59px;font-size:19px;padding:3px 6px}.board .card .suit{font-size:22px}.backs.revealed{gap:4px;margin-bottom:5px}.backs.revealed .card{width:34px;height:46px;font-size:16px;padding:2px 4px}.backs.revealed .suit{font-size:18px}.black{color:#202c27}.history{display:block;max-height:180px;overflow:auto;border-top:1px solid var(--line);padding-top:12px}.history div{padding:3px 0}.history b{display:block;margin-bottom:5px}button:disabled{opacity:.4;cursor:default}.result-line{color:var(--gold)}#next{display:none}.action-head{gap:12px}.hand-rank{font-size:11px;color:var(--muted)}@media(max-width:700px){.board .card{width:29px;height:42px;font-size:14px;padding:2px 4px}.board .card .suit{font-size:17px}.backs.revealed .card{width:28px;height:38px;font-size:13px}.backs.revealed .suit{font-size:15px}.last-action{font-size:10px}.name{white-space:nowrap;font-size:10px}}
+@media(max-width:700px){.seat[style*="left:10%"]{left:15%!important}.seat[style*="left:90%"]{left:85%!important}}
+@media(max-width:700px){
+  .seat{width:min(26vw,106px)}.hero{width:min(34vw,142px)}
+  .seat.s8,.seat.s2{left:14%!important}.seat.s6,.seat.s4{left:86%!important}
+  .board{gap:3px}.board .card,.slot{width:min(8vw,29px)}
+  .street{max-width:48%;margin:auto;letter-spacing:0}
+  .unit{display:none}.history{margin-top:14px}
+  .action-head{flex-wrap:wrap}.quick{flex-wrap:wrap}.raise{gap:5px}
+}
+@media(min-width:701px){.table-wrap{margin-top:34px;margin-bottom:38px}}
+</style>
+</head>
+<body>
+<header><div><h1>八人桌 · 练牌室</h1><p>NO LIMIT TEXAS HOLD’EM</p></div><div class="session">盲注 1 / 2 · 起始 100BB</div></header>
+<main><div class="topline"><span>正在发牌 · 练习桌</span><span class="live">● 连接中</span></div>
+<section class="table-wrap" aria-label="八人牌桌">
+<div class="felt"></div><div class="center"><div class="pot-label">底池</div><div class="pot">3</div><div class="board" aria-label="尚未发公共牌"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div><div class="street">PRE-FLOP · 翻牌前</div></div>
+<div class="seat hero" style="left:50%;top:86%"><div class="cards"></div><div class="info"><span class="pos"></span><div class="name"></div><div class="stack"></div></div></div>
+<div class="seat s2" style="left:20%;top:76%"><div class="backs"></div><div class="info"><span class="pos"></span><div class="name"></div><div class="stack"></div></div></div>
+<div class="seat" style="left:10%;top:43%"><div class="backs"></div><div class="info"><span class="pos"></span><div class="name"></div><div class="stack"></div></div></div>
+<div class="seat s8" style="left:25%;top:13%"><div class="backs"></div><div class="info"><span class="pos"></span><div class="name"></div><div class="stack"></div></div></div>
+<div class="seat" style="left:50%;top:9%"><div class="backs"></div><div class="info"><span class="pos"></span><div class="name"></div><div class="stack"></div></div></div>
+<div class="seat s6" style="left:75%;top:13%"><div class="backs"></div><div class="info"><span class="pos"></span><div class="name"></div><div class="stack"></div></div></div>
+<div class="seat" style="left:90%;top:43%"><div class="backs"></div><div class="info"><span class="pos"></span><div class="name"></div><div class="stack"></div></div></div>
+<div class="seat s4" style="left:80%;top:76%"><div class="backs"></div><div class="info"><span class="pos"></span><div class="name"></div><div class="stack"></div></div></div>
+</section>
+<section class="action-box" aria-label="行动面板"><div class="action-head"><strong>你的行动</strong><span>跟注需 2 · 可用筹码 200</span></div><div class="controls"><button class="btn" data-action="弃牌">弃牌</button><button class="btn" data-action="跟注 2">跟注 2</button><div class="raise"><label for="amount">加注到</label><input id="amount" type="number" min="4" max="200" step="1" value="6"><button class="btn primary" id="raise">加注</button></div></div><div class="quick"><button data-size="4">2 BB</button><button data-size="5">2.5 BB</button><button data-size="6">3 BB</button><button data-size="200">全下</button></div><div class="selection" id="selection" hidden><span id="result" role="status" aria-live="polite"></span></div><button class="btn primary" id="next">下一手</button><p class="note">对手自动行动。关闭本地服务将清空本桌记录。</p></section>
+<section class="history" aria-label="本手行动记录"></section>
+</main><footer>无前注 · 无抽水 · 虚拟筹码练习 · 筹码归零后下一手自动补至 100BB</footer>
+<script>
+let state=null,busy=false,raiseKey='',historyKey='',historyHand=null;
+const $=id=>document.getElementById(id),amount=$('amount'),selection=$('selection'),result=$('result');
+const seats=[...document.querySelectorAll('.seat')],suits={s:'♠',h:'♥',d:'♦',c:'♣'},streets={preflop:'翻牌前',flop:'翻牌',turn:'转牌',river:'河牌'};
+function card(c){return '<div class="card '+('sc'.includes(c[1])?'black':'')+'">'+(c[0]==='T'?'10':c[0])+'<span class="suit">'+suits[c[1]]+'</span></div>';}
+function render(s){state=s;const hero=s.players[0],myTurn=s.to_act===0&&!s.complete;
+ document.querySelector('.topline span').textContent='第 '+String(s.hand_number).padStart(3,'0')+' 手 · 练习桌';
+ document.querySelector('.live').textContent=s.complete?'● 本手结束':myTurn?'● 轮到你行动':'● '+s.players[s.to_act].name+' 正在行动';
+ document.querySelector('.pot-label').textContent=s.complete?'本手底池（已分配）':'底池';
+ document.querySelector('.pot').textContent=s.complete?s.settled_pot:s.pot;
+ document.querySelector('.street').textContent=s.complete?s.message:streets[s.street];
+ const board=document.querySelector('.board');board.innerHTML=s.board.map(card).join('')+'<div class="slot"></div>'.repeat(5-s.board.length);board.setAttribute('aria-label',s.board.length?'公共牌 '+s.board.map(c=>c[0]+suits[c[1]]).join(' '):'尚未发公共牌');
+ seats.forEach((el,i)=>{const p=s.players[i],offset=(i-s.button_seat+8)%8,pos=['BTN','SB','BB','UTG','UTG+1','LJ','HJ','CO'][offset];
+  el.classList.toggle('folded',p.folded);el.classList.toggle('turn',s.to_act===i&&!s.complete);
+  el.querySelector('.pos').textContent=pos+(s.to_act===i&&!s.complete?' · 行动中':'');
+  el.querySelector('.name').textContent=p.name;
+  const stack=el.querySelector('.stack');stack.textContent=p.stack;const unit=document.createElement('span');unit.className='unit';unit.textContent=(p.stack/2)+' BB';stack.append(unit);
+  let last=el.querySelector('.last-action');if(!last){last=document.createElement('span');last.className='last-action';el.querySelector('.info').append(last);}last.textContent=p.last_action||' ';
+  const badge=el.querySelector('.badge');if(badge)badge.remove();if(offset===0){const b=document.createElement('span');b.className='badge';b.textContent='D';b.setAttribute('aria-label','庄家');el.append(b);}
+  el.querySelectorAll('.bet').forEach(n=>n.remove());
+  const cards=el.querySelector(i===0?'.cards':'.backs');cards.classList.toggle('revealed',i!==0&&p.hole.length>0);cards.innerHTML=p.hole.length?p.hole.map(card).join(''):'<i class="back"></i><i class="back"></i>';
+ });
+ seats[0].querySelector('.cards').setAttribute('aria-label','你的底牌 '+hero.hole.map(c=>c[0]+suits[c[1]]).join(' '));
+ document.querySelector('.action-head strong').textContent=s.complete?'本手结束':myTurn?'你的行动':'等待对手';
+ document.querySelector('.action-head span').textContent=s.complete?'剩余 '+hero.stack+' · '+hero.stack/2+' BB':'跟注需 '+s.to_call+' · 可用筹码 '+hero.stack;
+ document.querySelectorAll('.controls button,.quick button,#amount').forEach(b=>b.disabled=!myTurn||busy);
+ document.querySelector('[data-action="跟注 2"]').textContent=s.to_call?'跟注 '+s.to_call:'过牌';
+ $('raise').textContent=s.current_bet?'加注':'下注';
+ $('raise').disabled=!myTurn||busy||!s.can_raise;
+ amount.min=Math.min(s.min_raise,s.max_raise);amount.max=s.max_raise;
+ const key=[s.hand_number,s.street,s.current_bet,s.max_raise].join('-');if(key!==raiseKey){amount.value=Math.min(s.max_raise,Math.max(s.min_raise,s.current_bet?Math.round(s.current_bet*3):Math.max(2,Math.round(s.pot*.6))));raiseKey=key;}
+ $('next').style.display=s.complete?'inline-block':'none';$('next').disabled=busy;
+ const history=document.querySelector('.history'),newHistoryKey=s.hand_number+':'+JSON.stringify(s.history);
+ if(newHistoryKey!==historyKey){
+  const newHand=historyHand!==s.hand_number,oldTop=history.scrollTop,atBottom=history.scrollHeight-history.clientHeight-oldTop<=8;
+  history.replaceChildren();const title=document.createElement('b');title.textContent='本手记录';history.append(title);
+  s.history.forEach(h=>{const row=document.createElement('div');row.textContent=h.player+' · '+({small_blind:'小盲',big_blind:'大盲'}[h.action]||h.action)+(h.amount!==undefined?' '+h.amount:'');history.append(row);});
+  history.scrollTop=newHand||atBottom?history.scrollHeight:oldTop;
+  historyKey=newHistoryKey;historyHand=s.hand_number;
+ }
+}
+async function refresh(){try{const r=await fetch('/api/state');if(!r.ok)throw Error();render(await r.json());}catch{document.querySelector('.live').textContent='● 未连接牌桌服务';}}
+async function send(kind,target){if(busy||!state)return;busy=true;selection.hidden=true;render(state);try{const r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,target,hand:state.hand_number})});const s=await r.json();if(!r.ok)throw Error(s.error||'操作失败');render(s);}catch(e){selection.hidden=false;result.textContent=e.message;}finally{busy=false;if(state)render(state);}}
+document.querySelector('[data-action="弃牌"]').onclick=()=>send('fold');
+document.querySelector('[data-action="跟注 2"]').onclick=()=>send('call');
+$('raise').onclick=()=>{if(amount.reportValidity())send('raise',Number(amount.value));};
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{if(!state)return;const n=Number(b.dataset.size);amount.value=n===200?state.max_raise:Math.min(state.max_raise,Math.max(state.min_raise,n));});
+$('next').onclick=()=>send('next');
+refresh();setInterval(refresh,700);
+</script></body></html>
